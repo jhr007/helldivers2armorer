@@ -1,0 +1,9 @@
+<Project>
+
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <!-- Throwaway temp/*.cs scripts also import this file -->
+    <TreatWarningsAsErrors Condition="'$(FileBasedProgram)' != 'true'">true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+</Project>

@@ -4,7 +4,7 @@
 Static Blazor WASM app for filtering and browsing Helldivers 2 armor by passive abilities and feature tags (fire protection, electrical, explosive, throwing range, etc.). Armor is grouped by weight class (Light / Medium / Heavy) and displayed as image tiles.
 
 ## Tech Stack
-- **Framework:** Blazor WebAssembly, .NET 10
+- **Framework:** Blazor WebAssembly, .NET 11
 - **Hosting:** GitHub Pages (primary) + homelab Docker (secondary)
 - **CI/CD:** Local GitLab instance (`ssh://git@gitlab.lan:7122/jhr/helldivers2armorer.git`) — builds and mirrors to GitHub, pushes artifacts to `gh-pages` branch
 - **GitHub Pages URL:** `https://jhr007.github.io/helldivers2armorer/`
@@ -62,7 +62,7 @@ mcp__memorizer__store(type: "reference", source: "LLM", projectId: "0f98bdfb-b0d
 ## Scripting / JSON Manipulation
 - For non-trivial changes to `wwwroot/data/*.json`, prefer C# scripts in `temp/` over PowerShell/Bash
 - Scripts use top-level statements + `System.Text.Json.Nodes` (no extra packages needed)
-- Run with: `dotnet run temp/<script>.cs` (.NET 10 supports single-file execution)
+- Run with: `dotnet run temp/<script>.cs` (.NET 10+ supports single-file execution)
 - Can use existing model types or `JsonNode`/`JsonArray`/`JsonObject` for dynamic manipulation
 - Examples: `temp/apply-sort-order.cs`, `temp/convert.cs`, `temp/download-images.cs`
 

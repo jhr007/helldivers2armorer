@@ -170,4 +170,35 @@ public class FeatureTests(AppFixture app, BrowserFixture browser)
         await page.WaitForSelectorAsync(".owned-badge.is-owned", new() { Timeout = 5_000 });
         Assert.True(await page.Locator(".owned-badge.is-owned").CountAsync() > 0);
     }
+
+    [Fact]
+    public async Task OwnedState_PersistsAcrossReload()
+    {
+        var page = await LoadHomeAsync();
+
+        await page.Locator(".owned-badge.is-unowned").First.ClickAsync();
+        await page.WaitForSelectorAsync(".owned-badge.is-owned", new() { Timeout = 5_000 });
+
+        await page.ReloadAsync();
+        await page.WaitForSelectorAsync(".owned-badge.is-owned", new() { Timeout = 30_000 });
+        Assert.Equal(1, await page.Locator(".owned-badge.is-owned").CountAsync());
+    }
+
+    [Fact]
+    public async Task HomePage_LocalStorageBlocked_StillWorks()
+    {
+        var ctx  = await browser.NewContextAsync();
+        var page = await ctx.NewPageAsync();
+        await page.AddInitScriptAsync(
+            """
+            Storage.prototype.getItem = Storage.prototype.setItem = () => {
+                throw new DOMException('Access is denied for this document.', 'SecurityError');
+            };
+            """);
+        await page.GotoAsync($"{app.BaseUrl}/", new PageGotoOptions { Timeout = 30_000 });
+
+        await page.Locator(".owned-badge.is-unowned").First.ClickAsync(new() { Timeout = 30_000 });
+        await page.WaitForSelectorAsync(".owned-badge.is-owned", new() { Timeout = 5_000 });
+        Assert.False(await page.Locator("#blazor-error-ui").IsVisibleAsync());
+    }
 }

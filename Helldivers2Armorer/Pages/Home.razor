@@ -1,6 +1,6 @@
 @page "/"
 @inject ArmorDataService Data
-@inject IJSRuntime JS
+@inject LocalStorageService Storage
 
 <PageTitle>Helldivers 2 Armorer</PageTitle>
 
@@ -186,18 +186,18 @@ else
     {
         await Data.LoadAsync();
 
-        var storedOwned = await JS.InvokeAsync<string?>("localStorage.getItem", OwnedStorageKey);
+        var storedOwned = await Storage.GetAsync(OwnedStorageKey);
         if (!string.IsNullOrEmpty(storedOwned))
         {
             var list = System.Text.Json.JsonSerializer.Deserialize<List<string>>(storedOwned);
             if (list is not null) ownedArmors = [.. list];
         }
 
-        var storedBadges = await JS.InvokeAsync<string?>("localStorage.getItem", ShowBadgesStorageKey);
+        var storedBadges = await Storage.GetAsync(ShowBadgesStorageKey);
         if (storedBadges is not null)
             showOwnedBadges = storedBadges == "true";
 
-        var storedOnly = await JS.InvokeAsync<string?>("localStorage.getItem", ShowOwnedStorageKey);
+        var storedOnly = await Storage.GetAsync(ShowOwnedStorageKey);
         if (storedOnly is not null)
             showOwnedOnly = storedOnly == "true";
     }
@@ -205,19 +205,19 @@ else
     private async Task ToggleOwnedBadges()
     {
         showOwnedBadges = !showOwnedBadges;
-        await JS.InvokeVoidAsync("localStorage.setItem", ShowBadgesStorageKey, showOwnedBadges.ToString().ToLower());
+        await Storage.SetAsync(ShowBadgesStorageKey, showOwnedBadges.ToString().ToLower());
     }
 
     private async Task ToggleOwnedOnly()
     {
         showOwnedOnly = !showOwnedOnly;
-        await JS.InvokeVoidAsync("localStorage.setItem", ShowOwnedStorageKey, showOwnedOnly.ToString().ToLower());
+        await Storage.SetAsync(ShowOwnedStorageKey, showOwnedOnly.ToString().ToLower());
     }
 
     private async Task ToggleOwned(string internalName)
     {
         if (!ownedArmors.Remove(internalName)) ownedArmors.Add(internalName);
-        await JS.InvokeVoidAsync("localStorage.setItem", OwnedStorageKey,
+        await Storage.SetAsync(OwnedStorageKey,
             System.Text.Json.JsonSerializer.Serialize(ownedArmors.ToList()));
     }
 

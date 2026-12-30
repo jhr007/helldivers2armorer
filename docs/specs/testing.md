@@ -41,5 +41,5 @@ Regression suite covering bugs found during development:
 
 ## CI
 Stage: `e2e` (runs after `build`, before `pages`/`docker`/`tag-release`).
-Image: `mcr.microsoft.com/playwright/dotnet:v1.59.0-noble`
+Image: `mcr.microsoft.com/playwright/dotnet:v1.66.1-noble`
 No environment variables required (tests run against the local static Kestrel host).

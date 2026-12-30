@@ -22,7 +22,7 @@ variables:
 # ── Shared Playwright job template ────────────────────────────────────────
 .playwright:
   image:
-    name: mcr.microsoft.com/playwright/dotnet:v1.59.0-noble
+    name: mcr.microsoft.com/playwright/dotnet:v1.66.1-noble
     pull_policy: if-not-present
   cache:
     key: e2e-$CI_COMMIT_SHA
@@ -35,11 +35,11 @@ version:
   stage: version
   interruptible: true
   image:
-    name: mcr.microsoft.com/dotnet/sdk:10.0.203
+    name: mcr.microsoft.com/dotnet/sdk:11.0.101
     pull_policy: if-not-present
   script:
     - dotnet tool restore
-    - SEMVER=$(dotnet gitversion /showvariable SemVer)
+    - SEMVER=$(dotnet gitversion --show-variable SemVer)
     - echo "Calculated version ${SEMVER}"
     - echo "GITVERSION_SEMVER=${SEMVER}" > version.env
   artifacts:
@@ -51,7 +51,7 @@ build:
   stage: build
   interruptible: true
   image:
-    name: mcr.microsoft.com/dotnet/sdk:10.0.203
+    name: mcr.microsoft.com/dotnet/sdk:11.0.101
     pull_policy: if-not-present
   needs:
     - job: version
@@ -59,7 +59,7 @@ build:
   script:
     - dotnet restore Helldivers2Armorer.slnx
     - dotnet tool restore
-    - dotnet gitversion /updateprojectfiles
+    - dotnet gitversion --update-project-files
     - echo "Building version ${GITVERSION_SEMVER}"
     - dotnet slopwatch analyze -d . --output json --fail-on error
     - dotnet build Helldivers2Armorer.slnx --configuration Release --no-restore

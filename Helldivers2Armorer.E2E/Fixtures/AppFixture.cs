@@ -69,8 +69,8 @@ public sealed class AppFixture : IAsyncLifetime
         {
             Path.Combine(baseDir, "wwwroot"),
             Path.GetFullPath(Path.Combine(baseDir, "../../../../publish/wwwroot")),
-            Path.GetFullPath(Path.Combine(baseDir, "../../../../src/bin/Debug/net10.0/wwwroot")),
-            Path.GetFullPath(Path.Combine(baseDir, "../../../../src/bin/Release/net10.0/wwwroot")),
+            Path.GetFullPath(Path.Combine(baseDir, "../../../../src/bin/Debug/net11.0/wwwroot")),
+            Path.GetFullPath(Path.Combine(baseDir, "../../../../src/bin/Release/net11.0/wwwroot")),
         };
         return candidates.FirstOrDefault(Directory.Exists)
             ?? throw new DirectoryNotFoundException(

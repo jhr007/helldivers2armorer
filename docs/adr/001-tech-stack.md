@@ -21,3 +21,4 @@ Need a filterable, tiled armor browser. Requirements: static hosting (no server)
 - Build produces static files deployable anywhere (GitHub Pages, Docker static serve)
 - Initial load is heavier than a JS SPA (WASM runtime download), acceptable for this use case
 - .NET 10 is current; revisit if LTS alignment becomes a concern
+- **Update 2026-12-29:** upgraded to .NET 11 (STS). Support ends 2028-11-14, the same day as .NET 10 LTS
