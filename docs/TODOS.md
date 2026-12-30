@@ -19,6 +19,14 @@ _nothing yet_
 
 - **Armor info expander** — [x] basic implementation: `...` tile menu links to the armor's wiki page (full passive description, acquisition source visible there)
 
+- **Armor data follow-ups (Dec 2026 update)**
+  - [ ] In-game sort order for the newly added armors (currently parked at `sortOrder` 9900+):
+    - Light: BFM-16 Tanker, SS-33 Mimetic Marshal, SS-500 Pale Prosecutor (Superstore), KDM-763 Pacesetter, PS-26 Death Commando
+    - Medium: TG-8 Sharpshooter, BFM-77 Reformer (Superstore), SS-15 Focal Point, KDM-73 Dragoon, PS-01 Interplanetary Soldier
+    - Heavy: KDM-500 Outrider (Permanent Enclosure campaign reward), TG-122 Demo-Trooper, BFM-220 Ironclad
+  - [ ] Renders for PS-26 Death Commando and PS-01 Interplanetary Soldier — not in hd2-random-strat yet; both use `placeholder.svg`
+  - [ ] Click through the wiki links for the five new warbonds — wiki.gg blocks automated access, so the URLs are unverified
+
 - **B-01 Tactical duplicate skins** — the B-01 Tactical armor has 3 variants with different skins but identical stats; all three need to be added as separate entries. BLOCKED: no image assets for the other two skins.
 
 - **Collapsible weight sections** — [x] Light / Medium / Heavy sections are collapsible; collapse button also shows armor count.

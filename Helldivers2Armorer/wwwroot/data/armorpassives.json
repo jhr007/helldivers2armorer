@@ -137,7 +137,7 @@
     "index": 9,
     "description": "Increases melee damage by 40%.\nImproves weapons handling with less drag on weapon movement.",
     "shortDescription": "+40% melee dmg\nImproved weapon handling",
-    "abilityTags": [ "throwing-strength", "melee-bonus" ]
+    "abilityTags": [ "throwing-strength", "melee-bonus", "weapon-handling" ]
   },
   {
     "displayName": "Scout",
@@ -390,5 +390,75 @@
     "description": "Increases the wearer's walking speed and running speed.\nIncreases the speed and duration of slides.",
     "shortDescription": "Increased walk/run speed\nIncreased slide speed and duration",
     "abilityTags": [ "movement-speed" ]
+  },
+  {
+    "displayName": "Kinetic Displacement Mitigation",
+    "type": "Equipment",
+    "category": "armor",
+    "tags": [ "ArmorPassive" ],
+    "warbondCode": "warbond29",
+    "internalName": "kineticdisplacementmitigation",
+    "imageURL": "kineticdisplacementmitigation.webp",
+    "tier": "b",
+    "index": 28,
+    "description": "Provides 50% damage resistance to fire, allowing bearer to rest assured in their inflammability.\nGives the wearer a 50% chance to avoid grievous limb injury.\nReduces damage taken from impact and collisions by 30%.",
+    "shortDescription": "50% fire dmg resistance\n50% avoid limb injury\n-30% impact/collision dmg",
+    "abilityTags": [ "fire-protection", "limb-protection", "impact-protection" ]
+  },
+  {
+    "displayName": "True Grit",
+    "type": "Equipment",
+    "category": "armor",
+    "tags": [ "ArmorPassive" ],
+    "warbondCode": "warbond26",
+    "internalName": "truegrit",
+    "imageURL": "truegrit.webp",
+    "tier": "b",
+    "index": 29,
+    "description": "Provides +20 Weapon Handling.\nProvides +30% Reload Speed for Support Weapons.",
+    "shortDescription": "+20 weapon handling\n+30% support weapon reload",
+    "abilityTags": [ "weapon-handling", "support-weapon-reload" ]
+  },
+  {
+    "displayName": "Blunt-Force Mitigation",
+    "type": "Equipment",
+    "category": "armor",
+    "tags": [ "ArmorPassive" ],
+    "warbondCode": "warbond27",
+    "internalName": "bluntforcemitigation",
+    "imageURL": "bluntforcemitigation.webp",
+    "tier": "b",
+    "index": 30,
+    "description": "Bearer is more resistant to being knocked prone.\nReduces damage taken from impact and collisions by 30%.\nProvides a higher armor rating.",
+    "shortDescription": "Knockdown resistance\n-30% impact/collision dmg\nHigher armor rating",
+    "abilityTags": [ "stagger-resistance", "impact-protection", "armor-bonus" ]
+  },
+  {
+    "displayName": "Stationary Shroud",
+    "type": "Equipment",
+    "category": "armor",
+    "tags": [ "ArmorPassive" ],
+    "warbondCode": "warbond28",
+    "internalName": "stationaryshroud",
+    "imageURL": "stationaryshroud.webp",
+    "tier": "b",
+    "index": 31,
+    "description": "Reduces weapon sway while aiming by 35%.\nWearer makes 15% less noise when moving.\nMimics foliage-level concealment, reducing enemy detection range while the wearer remains stationary and crouched or prone.",
+    "shortDescription": "-35% aiming sway\n-15% movement noise\nConcealed when still and crouched/prone",
+    "abilityTags": [ "reduced-detection", "sway-reduction" ]
+  },
+  {
+    "displayName": "Personal Shield",
+    "type": "Equipment",
+    "category": "armor",
+    "tags": [ "ArmorPassive" ],
+    "warbondCode": "warbond30",
+    "internalName": "personalshield",
+    "imageURL": "personalshield.webp",
+    "tier": "b",
+    "index": 32,
+    "description": "Provides a single-use personal shield with 350 durability that blocks incoming damage.\nWhile the Personal Shield's defensive capabilities are remarkable, hitting it with a beam from the CE-96 Lasgun triggers an undesired frequency harmonization that may cause Helldiver dismemberment.",
+    "shortDescription": "Single-use 350 HP shield\nLethal reaction to CE-96 Lasgun",
+    "abilityTags": [ "personal-shield" ]
   }
 ]

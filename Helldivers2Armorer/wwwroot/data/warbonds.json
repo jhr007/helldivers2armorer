@@ -24,5 +24,10 @@
   { "internalName": "siegebreakersWB",         "displayName": "Siege Breakers",         "wikiUrl": "https://helldivers.wiki.gg/wiki/Siege_Breakers" },
   { "internalName": "entrenchedDivisionWB",    "displayName": "Entrenched Division",    "wikiUrl": "https://helldivers.wiki.gg/wiki/Entrenched_Division" },
   { "internalName": "exoExpertsWB",            "displayName": "Exo Experts",            "wikiUrl": "https://helldivers.wiki.gg/wiki/Exo_Experts" },
+  { "internalName": "castellansCreedWB",       "displayName": "Castellan's Creed",      "wikiUrl": "https://helldivers.wiki.gg/wiki/Castellan%27s_Creed" },
+  { "internalName": "ironcladDemocracyWB",     "displayName": "Ironclad Democracy",     "wikiUrl": "https://helldivers.wiki.gg/wiki/Ironclad_Democracy" },
+  { "internalName": "scopeOfAuthorityWB",      "displayName": "Scope of Authority",     "wikiUrl": "https://helldivers.wiki.gg/wiki/Scope_of_Authority" },
+  { "internalName": "helldriversWB",           "displayName": "Helldrivers",            "wikiUrl": "https://helldivers.wiki.gg/wiki/Helldrivers" },
+  { "internalName": "desertLegionnairesWB",    "displayName": "Desert Legionnaires",    "wikiUrl": "https://helldivers.wiki.gg/wiki/Desert_Legionnaires" },
   { "internalName": "superstoreWB",            "displayName": "Superstore",             "wikiUrl": "https://helldivers.wiki.gg/wiki/Superstore" }
 ]
